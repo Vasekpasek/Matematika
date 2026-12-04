@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aritmetika – podmínky a 5 přirozených čísel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen py-6 px-4 sm:px-6 lg:px-8">
+    <main class="max-w-5xl mx-auto space-y-6">
+        <!-- Horní hlavička a tlačítko pro vymazání -->
+        <header class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="space-y-1">
+                <span class="inline-block text-xs font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 rounded-full px-3 py-0.5">
+                    Interaktivní cvičení
+                </span>
+                <h1 class="text-2xl font-bold text-slate-900">
+                    Aritmetika – podmínky a 5 různých přirozených čísel
+                </h1>
+                <p class="text-sm text-slate-600">
+                    Zaškrtněte požadované podmínky a zadejte 5 různých přirozených čísel (1, 2, 3, …). Kontrola probíhá ihned při psaní.
+                </p>
+            </div>
+            <button
+                type="button"
+                id="btnReset"
+                onclick="resetAll()"
+                class="inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-800 font-semibold px-4 py-2.5 rounded-xl border border-slate-300 transition cursor-pointer shrink-0"
+            >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                Vymazat zadání a odpovědi
+            </button>
+        </header>
+
+        <!-- Hlavní dvousloupcový obsah -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Levý panel: Zadání podmínek -->
+            <section class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-6 space-y-5" aria-labelledby="heading-conditions">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <h2 id="heading-conditions" class="text-lg font-bold text-slate-900">
+                        Zadání podmínek
+                    </h2>
+                    <span id="activeCondCount" class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
+                        Aktivní podmínky: 0
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Sloupec 1: Dělitelnost a prvočíslo -->
+                    <div class="space-y-2.5">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                            Dělitelnost a prvočísla
+                        </div>
+                        <div id="divisorsContainer" class="space-y-2"></div>
+                        <label class="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200 transition cursor-pointer select-none">
+                            <input type="checkbox" id="cond_prime" onchange="evaluateAll()" class="w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                            <span class="text-sm font-medium text-slate-800">Prvočíslo</span>
+                        </label>
+                    </div>
+
+                    <!-- Sloupec 2: Nedělitelnost, cifry a nerovnosti -->
+                    <div class="space-y-4">
+                        <div class="space-y-2">
+                            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                                Nedělitelnost
+                            </div>
+                            <div id="nonDivisorsContainer" class="space-y-2"></div>
+                        </div>
+
+                        <div class="space-y-2 pt-2 border-t border-slate-100">
+                            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                                Počet cifer a meze
+                            </div>
+                            <label class="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200 transition cursor-pointer select-none">
+                                <input type="checkbox" id="cond_cif2" onchange="evaluateAll()" class="w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                                <span class="text-sm font-medium text-slate-800">Dvouciferné <span class="text-xs text-slate-400">(10–99)</span></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200 transition cursor-pointer select-none">
+                                <input type="checkbox" id="cond_cif3" onchange="evaluateAll()" class="w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                                <span class="text-sm font-medium text-slate-800">Trojciferné <span class="text-xs text-slate-400">(100–999)</span></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200 transition cursor-pointer select-none">
+                                <input type="checkbox" id="cond_cif4" onchange="evaluateAll()" class="w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                                <span class="text-sm font-medium text-slate-800">Čtyřciferné <span class="text-xs text-slate-400">(1000–9999)</span></span>
+                            </label>
+
+                            <div class="flex flex-wrap items-center gap-2.5 p-2 rounded-xl hover:bg-slate-50 transition">
+                                <label class="flex items-center gap-3 cursor-pointer select-none">
+                                    <input type="checkbox" id="cond_gt" onchange="evaluateAll()" class="w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                                    <span class="text-sm font-medium text-slate-800">Větší než</span>
+                                </label>
+                                <input
+                                    type="number"
+                                    id="val_gt"
+                                    value="0"
+                                    oninput="evaluateAll()"
+                                    aria-label="Dolní mez (větší než)"
+                                    class="w-24 px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                >
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2.5 p-2 rounded-xl hover:bg-slate-50 transition">
+                                <label class="flex items-center gap-3 cursor-pointer select-none">
+                                    <input type="checkbox" id="cond_lt" onchange="evaluateAll()" class="w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                                    <span class="text-sm font-medium text-slate-800">Menší než</span>
+                                </label>
+                                <input
+                                    type="number"
+                                    id="val_lt"
+                                    value="0"
+                                    oninput="evaluateAll()"
+                                    aria-label="Horní mez (menší než)"
+                                    class="w-24 px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pravý panel: 5 čísel a vyhodnocení -->
+            <section class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-6 flex flex-col justify-between space-y-6" aria-labelledby="heading-numbers">
+                <div class="space-y-4">
+                    <div class="border-b border-slate-100 pb-3">
+                        <h2 id="heading-numbers" class="text-lg font-bold text-slate-900">
+                            Napiš 5 různých přirozených čísel
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">
+                            Každé číslo musí být celé kladné (1, 2, 3, …), nesmí se opakovat a musí splnit všechny vybrané podmínky.
+                        </p>
+                    </div>
+
+                    <div id="inputsContainer" class="space-y-3"></div>
+                </div>
+
+                <!-- Celkový výsledek -->
+                <div id="overallBanner" class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 transition">
+                    Zadejte všech 5 přirozených čísel pro celkové vyhodnocení.
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // Seznam sledovaných dělitelů a jejich pořadí zobrazení
+        const DIVISORS = [2, 3, 4, 5, 6, 9, 10];
+        const ROW_COUNT = 5;
+
+        // Inicializuje UI prvky (zaškrtávátka dělitelnosti/nedělitelnosti a 5 řádků pro čísla)
+        function initUI() {
+            const divContainer = document.getElementById('divisorsContainer');
+            const nonDivContainer = document.getElementById('nonDivisorsContainer');
+            const inputsContainer = document.getElementById('inputsContainer');
+
+            if (!divContainer || !nonDivContainer || !inputsContainer) return;
+
+            divContainer.innerHTML = DIVISORS.map((k) => `
+                <label class="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200 transition cursor-pointer select-none">
+                    <input type="checkbox" id="cond_div_${k}" onchange="evaluateAll()" class="w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                    <span class="text-sm font-medium text-slate-800">Dělitelné ${k}</span>
+                </label>
+            `).join('');
+
+            nonDivContainer.innerHTML = DIVISORS.map((k) => `
+                <label class="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200 transition cursor-pointer select-none">
+                    <input type="checkbox" id="cond_nondiv_${k}" onchange="evaluateAll()" class="w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer">
+                    <span class="text-sm font-medium text-slate-800">Není děl. ${k}</span>
+                </label>
+            `).join('');
+
+            let rowsHtml = '';
+            for (let i = 1; i <= ROW_COUNT; i++) {
+                rowsHtml += `
+                    <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60 space-y-1.5">
+                        <div class="flex items-center justify-between gap-3">
+                            <label for="num_${i}" class="text-sm font-semibold text-slate-800 shrink-0">
+                                ${i}. číslo:
+                            </label>
+                            <div class="flex items-center gap-2.5 flex-1 justify-end">
+                                <input
+                                    type="number"
+                                    id="num_${i}"
+                                    step="1"
+                                    min="1"
+                                    oninput="evaluateAll()"
+                                    class="w-32 px-3 py-1.5 text-sm font-medium bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                >
+                                <span id="badge_${i}" class="w-7 h-7 inline-flex items-center justify-center rounded-full text-sm font-bold bg-slate-200 text-slate-500 shrink-0" aria-hidden="true">
+                                    –
+                                </span>
+                            </div>
+                        </div>
+                        <div id="reason_${i}" class="text-xs text-slate-500 min-h-[1rem]"></div>
+                    </div>
+                `;
+            }
+            inputsContainer.innerHTML = rowsHtml;
+        }
+
+        // Ověří, zda je číslo prvočíslem (přirozené číslo >= 2 bez jiných dělitelů než 1 a ono samo)
+        function isPrimeNumber(n) {
+            if (!Number.isInteger(n) || n < 2) return false;
+            if (n === 2) return true;
+            if (n % 2 === 0) return false;
+            const limit = Math.floor(Math.sqrt(n));
+            for (let d = 3; d <= limit; d += 2) {
+                if (n % d === 0) return false;
+            }
+            return true;
+        }
+
+        // Načte aktuální stav všech podmínek ze stránky
+        function readConditions() {
+            const divChecked = {};
+            const nonDivChecked = {};
+            let activeCount = 0;
+
+            for (const k of DIVISORS) {
+                const dEl = document.getElementById(`cond_div_${k}`);
+                const ndEl = document.getElementById(`cond_nondiv_${k}`);
+                divChecked[k] = Boolean(dEl && dEl.checked);
+                nonDivChecked[k] = Boolean(ndEl && ndEl.checked);
+                if (divChecked[k]) activeCount++;
+                if (nonDivChecked[k]) activeCount++;
+            }
+
+            const prime = Boolean(document.getElementById('cond_prime')?.checked);
+            const cif2 = Boolean(document.getElementById('cond_cif2')?.checked);
+            const cif3 = Boolean(document.getElementById('cond_cif3')?.checked);
+            const cif4 = Boolean(document.getElementById('cond_cif4')?.checked);
+            const gt = Boolean(document.getElementById('cond_gt')?.checked);
+            const lt = Boolean(document.getElementById('cond_lt')?.checked);
+
+            if (prime) activeCount++;
+            if (cif2) activeCount++;
+            if (cif3) activeCount++;
+            if (cif4) activeCount++;
+            if (gt) activeCount++;
+            if (lt) activeCount++;
+
+            const minValRaw = Number(document.getElementById('val_gt')?.value);
+            const maxValRaw = Number(document.getElementById('val_lt')?.value);
+            const minVal = Number.isFinite(minValRaw) ? minValRaw : 0;
+            const maxVal = Number.isFinite(maxValRaw) ? maxValRaw : 0;
+
+            return {
+                divChecked,
+                nonDivChecked,
+                prime,
+                cif2,
+                cif3,
+                cif4,
+                gt,
+                lt,
+                minVal,
+                maxVal,
+                activeCount
+            };
+        }
+
+        // Vyhodnotí jedno konkrétní zadané číslo vůči zadaným podmínkám
+        function evaluateSingleNumber(rawText, cond) {
+            const trimmed = String(rawText ?? '').trim();
+            if (trimmed === '') {
+                return { status: 'empty', message: '' };
+            }
+
+            const num = Number(trimmed);
+            if (!Number.isFinite(num) || !Number.isInteger(num) || num < 1) {
+                return { status: 'error', message: 'Musí být přirozené číslo (1, 2, 3, …).' };
+            }
+
+            const errors = [];
+
+            for (const k of DIVISORS) {
+                if (cond.divChecked[k] && num % k !== 0) {
+                    errors.push(`není dělitelné ${k}`);
+                }
+                if (cond.nonDivChecked[k] && num % k === 0) {
+                    errors.push(`je dělitelné ${k}`);
+                }
+            }
+
+            if (cond.prime && !isPrimeNumber(num)) {
+                errors.push('není prvočíslo');
+            }
+
+            if (cond.cif2 && (num < 10 || num > 99)) {
+                errors.push('není dvouciferné');
+            }
+            if (cond.cif3 && (num < 100 || num > 999)) {
+                errors.push('není trojciferné');
+            }
+            if (cond.cif4 && (num < 1000 || num > 9999)) {
+                errors.push('není čtyřciferné');
+            }
+
+            if (cond.gt && !(num > cond.minVal)) {
+                errors.push(`není větší než ${cond.minVal}`);
+            }
+            if (cond.lt && !(num < cond.maxVal)) {
+                errors.push(`není menší než ${cond.maxVal}`);
+            }
+
+            if (errors.length > 0) {
+                return { status: 'error', message: 'Nesplňuje: ' + errors.join(', ') + '.' };
+            }
+
+            return { status: 'ok', message: 'Splňuje všechny zadané podmínky.' };
+        }
+
+        // Přepočítá všechny řádky i celkový výsledek
+        function evaluateAll() {
+            try {
+                const cond = readConditions();
+                const countBadge = document.getElementById('activeCondCount');
+                if (countBadge) {
+                    countBadge.textContent = `Aktivní podmínky: ${cond.activeCount}`;
+                }
+
+                const parsedNumbers = [];
+                const rowResults = [];
+
+                for (let i = 1; i <= ROW_COUNT; i++) {
+                    const inputEl = document.getElementById(`num_${i}`);
+                    const rawVal = inputEl ? inputEl.value : '';
+                    const res = evaluateSingleNumber(rawVal, cond);
+                    rowResults.push(res);
+
+                    if (res.status !== 'empty' && Number.isInteger(Number(rawVal.trim()))) {
+                        parsedNumbers.push({ index: i, value: Number(rawVal.trim()) });
+                    }
+                }
+
+                // Zjištění duplicitních čísel
+                const valueCounts = new Map();
+                for (const item of parsedNumbers) {
+                    valueCounts.set(item.value, (valueCounts.get(item.value) || 0) + 1);
+                }
+
+                let allFilled = true;
+                let allRowsOk = true;
+                let hasDuplicates = false;
+
+                for (let i = 1; i <= ROW_COUNT; i++) {
+                    const res = rowResults[i - 1];
+                    const badgeEl = document.getElementById(`badge_${i}`);
+                    const reasonEl = document.getElementById(`reason_${i}`);
+                    const inputEl = document.getElementById(`num_${i}`);
+
+                    if (res.status === 'empty') {
+                        allFilled = false;
+                        allRowsOk = false;
+                        if (badgeEl) {
+                            badgeEl.textContent = '–';
+                            badgeEl.className = 'w-7 h-7 inline-flex items-center justify-center rounded-full text-sm font-bold bg-slate-200 text-slate-500 shrink-0';
+                        }
+                        if (reasonEl) {
+                            reasonEl.textContent = '';
+                            reasonEl.className = 'text-xs text-slate-500 min-h-[1rem]';
+                        }
+                        if (inputEl) {
+                            inputEl.classList.remove('border-emerald-500', 'border-rose-500');
+                            inputEl.classList.add('border-slate-300');
+                        }
+                        continue;
+                    }
+
+                    const numVal = Number(inputEl.value.trim());
+                    const isDup = Number.isInteger(numVal) && valueCounts.get(numVal) > 1;
+                    if (isDup) {
+                        hasDuplicates = true;
+                    }
+
+                    const isRowValid = res.status === 'ok' && !isDup;
+                    if (!isRowValid) {
+                        allRowsOk = false;
+                    }
+
+                    let messageText = res.message;
+                    if (isDup) {
+                        messageText = res.status === 'ok'
+                            ? `Číslo ${numVal} se opakuje – čísla musí být různá.`
+                            : `${res.message} Navíc se číslo ${numVal} opakuje.`;
+                    }
+
+                    if (badgeEl) {
+                        if (isRowValid) {
+                            badgeEl.textContent = '✔';
+                            badgeEl.className = 'w-7 h-7 inline-flex items-center justify-center rounded-full text-sm font-bold bg-emerald-100 text-emerald-700 shrink-0';
+                        } else {
+                            badgeEl.textContent = '✘';
+                            badgeEl.className = 'w-7 h-7 inline-flex items-center justify-center rounded-full text-sm font-bold bg-rose-100 text-rose-700 shrink-0';
+                        }
+                    }
+
+                    if (reasonEl) {
+                        reasonEl.textContent = messageText;
+                        reasonEl.className = isRowValid
+                            ? 'text-xs font-medium text-emerald-700 min-h-[1rem]'
+                            : 'text-xs font-medium text-rose-700 min-h-[1rem]';
+                    }
+
+                    if (inputEl) {
+                        inputEl.classList.remove('border-slate-300', 'border-emerald-500', 'border-rose-500');
+                        inputEl.classList.add(isRowValid ? 'border-emerald-500' : 'border-rose-500');
+                    }
+                }
+
+                // Aktualizace celkového banneru
+                const banner = document.getElementById('overallBanner');
+                if (!banner) return;
+
+                if (!allFilled) {
+                    banner.className = 'rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 transition';
+                    banner.textContent = 'Zadejte všech 5 přirozených čísel pro celkové vyhodnocení.';
+                    return;
+                }
+
+                if (allRowsOk && !hasDuplicates) {
+                    banner.className = 'rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-sm font-semibold text-emerald-800 transition';
+                    banner.textContent = '✔ Výborně, všechna čísla jsou správně!';
+                } else {
+                    const extra = hasDuplicates ? ' (některá čísla se opakují)' : '';
+                    banner.className = 'rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm font-semibold text-rose-800 transition';
+                    banner.textContent = `✘ Chyba – zkontroluj podmínky nebo opakující se čísla${extra}.`;
+                }
+            } catch (err) {
+                console.error('Chyba při vyhodnocování:', err);
+            }
+        }
+
+        // Vymaže všechny podmínky, meze i zadaná čísla
+        function resetAll() {
+            for (const k of DIVISORS) {
+                const dEl = document.getElementById(`cond_div_${k}`);
+                const ndEl = document.getElementById(`cond_nondiv_${k}`);
+                if (dEl) dEl.checked = false;
+                if (ndEl) ndEl.checked = false;
+            }
+
+            ['cond_prime', 'cond_cif2', 'cond_cif3', 'cond_cif4', 'cond_gt', 'cond_lt'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.checked = false;
+            });
+
+            const gtInput = document.getElementById('val_gt');
+            const ltInput = document.getElementById('val_lt');
+            if (gtInput) gtInput.value = '0';
+            if (ltInput) ltInput.value = '0';
+
+            for (let i = 1; i <= ROW_COUNT; i++) {
+                const numEl = document.getElementById(`num_${i}`);
+                if (numEl) numEl.value = '';
+            }
+
+            evaluateAll();
+        }
+
+        // Spuštění po načtení stránky
+        document.addEventListener('DOMContentLoaded', () => {
+            initUI();
+            evaluateAll();
+        });
+    </script>
+</body>
+</html>
